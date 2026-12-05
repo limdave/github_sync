@@ -25,3 +25,19 @@ IaaS기반의 SQL AlwaysOn Availability Group를 위한 ADDC용 VM과 MSSQL VM�
 MSSQL은 SQL2019-Windows2019의 이미지를 이용하여 Data 및 Log 디스크가 생성되도록 했다. (이 부분이 제일 어려워 많은 날을 여기에 소비했다)
 실제 AOAG구성을 위해서는 DC구성하고 컴퓨터객체 및 계정(설치)을 생성하여 구성하는 지난한 과정이 필요하다.
 사전준비로 Failover Cluster 객체명과 AOAG 객체명, 그리고 단일 서브넷을 위한 LB연동 목적의 AOAG Listener 객체명이 준비되면 혼선이 적겠다. 
+
+## 2026.12.05
+codespace를 사용하여 python test를 진행한 후, 병합시 오류...
+error: failed to push some refs 오류는 GitHub 원격 저장소의 내용과 현재 Codespace의 작업 내용이 서로 맞지 않아서 Git이 덮어쓰기를 막을 때 발생합니다. 
+주로 GitHub 웹사이트에서 README.md 파일 등을 직접 수정했거나 다른 곳에서 먼저 업로드한 변경 사항이 Codespace에 반영되지 않았을 때 나타납니다.
+아래 순서대로 터미널에 명령어를 입력해 해결할 수 있습니다.
+
+1. 가장 안전하고 일반적인 해결 방법 (pull 후 push)
+원격 저장소의 최신 내용을 먼저 가져와서 합친 뒤 다시 올리는 방법입니다.
+bash
+git pull origin master --rebase
+git push origin master
+2. 강제로 덮어쓰기 (혼자 쓰는 저장소이고 원격 파일이 필요 없을 때)
+3. 그 외 확인해 볼 사항
+• 커밋 누락 여부: git add .와 git commit -m "메시지"를 먼저 실행하지 않고 바로 git push를 입력해도 이 오류가 발생할 수 있습니다.
+• 파일 용량 제한: 100MB가 넘는 대용량 파일이 포함되어 있으면 GitHub에서 업로드를 거부하며 같은 오류를 띄웁니다.
